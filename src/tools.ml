@@ -21,7 +21,7 @@ let trouve_chemin gr source puit =
         match liste_arcs with
         |[] -> None
         |arc::rest -> 
-          if List.mem arc.tgt visite then
+          if List.mem arc.tgt visite || arc.lbl = 0  then
             explore_voisins rest
           else
             match dfs (actuel::visite) arc.tgt with
@@ -33,7 +33,19 @@ let trouve_chemin gr source puit =
     dfs [] source;;
 
 
+let min_capacite gr chemin =
+  let rec aux chemin min_cap =
+    match chemin with
+    |[] -> min_cap
+    |[_] -> min_cap
+    |n1::n2::rest -> 
+      match find_arc gr n1 n2 with
+      |Some arc -> aux (n2::rest) (min min_cap arc.lbl)
+      |None -> failwith "Arc introuvable"
+
 let recup_arc_gr gr = e_fold gr (fun acc arc -> arc::acc) []
+
+
 let createGraphEcart gr =
   let liste_arcs = (recup_arc_gr gr) in
   let rec aux liste acu gr = 
