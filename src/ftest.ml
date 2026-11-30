@@ -35,6 +35,8 @@ let () =
     Printf.printf "Fin \n";
     let test_min_capa = Tools.min_capacite (Tools.gmap graph int_of_string) path in
     Printf.printf "La plus petite capacite sur ce chemin est de %d \n" test_min_capa;
+    let test_update_graph = Tools.update_graph (Tools.gmap graph int_of_string) path test_min_capa in
+    Printf.printf "Le graphe mis à jour est : \n";
   );
 
 

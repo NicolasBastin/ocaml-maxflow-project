@@ -12,7 +12,7 @@ let add_arc gr n1 n2 v =
   |None -> new_arc gr {src=n1 ; tgt= n2 ; lbl=v } 
 
 let trouve_chemin gr source puit = 
-  let rec dfs visite actuel =
+  let rec dfs visite actuel = (*Fonction de recherche de chemin (utilise un parcours en profondeur)*)
     if actuel = puit then
       Some [actuel]
     else
@@ -31,6 +31,17 @@ let trouve_chemin gr source puit =
       explore_voisins arcs
     in 
     dfs [] source;;
+
+let update_graph gr chemin min_cap =
+  let rec aux chemin gr =
+    match chemin with
+    |[] -> gr (* On a fini de parcourir tous les noeuds, le gr est à jour *)
+    |[_] -> gr (* On a atteint le dernier sommet du chemin, le gr est à jour *)
+    |n1::n2::rest ->
+      let gr1 = add_arc gr n1 n2 (-min_cap) in  (*On enlève la capacité minimale de l'arc dans le graphe original*)
+      let gr2 = add_arc gr1 n2 n1 min_cap in (*Ajoute un arc dans l'autre sens, ce qui correspond à l'arc de retour dans le graphe d'écart *)
+    in aux (n2::rest) gr2
+  in aux chemin gr
 
 
 let min_capacite gr chemin =
