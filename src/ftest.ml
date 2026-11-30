@@ -29,8 +29,10 @@ let () =
   (*Lecture et conv en int graph *)
   let graph = from_file infile in
   let int_graph = Tools.gmap graph int_of_string in
-  Printf.printf "\n=== Test de mise à jour du graphe ===\n";
+  Printf.printf "\n=== Test de l'algo de Ford-Fulkerson ===\n";
+
   (*Recherche du chemin *)
+  (*
   begin match Tools.trouve_chemin int_graph _source _sink with
   | None -> 
       Printf.printf "-> Aucun chemin trouvé.\n\n";
@@ -41,14 +43,15 @@ let () =
       let min_cap = Tools.min_capacite int_graph path in
       Printf.printf "-> Flot à faire passer : %d\n" min_cap;
 
-      (* mise à jour du gr (Ton nouveau test) *)
+      (* mise à jour du gr *)
+       ANCIEN TEST : update_graph int_graph path min_cap 
       let new_int_graph = Tools.update_graph int_graph path min_cap in
       Printf.printf "-> Graphe mis à jour !\n\n";
 
-      (* On reconvertit en string graph pour l'export *)
-      let final_string_graph = Tools.gmap new_int_graph string_of_int in
-      
-      (* On exporte le nv graphe *)
-      export outfile final_string_graph
+      let final_string_graph = Tools.gmap new_int_graph string_of_int in *)
+
+    let graphe_final = Tools.ford_fulkerson int_graph _source _sink in
+    let final_string_graph = Tools.gmap graphe_final string_of_int in
+    export outfile final_string_graph
   end;
   ()

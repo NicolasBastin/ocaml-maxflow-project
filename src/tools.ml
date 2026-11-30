@@ -43,7 +43,6 @@ let update_graph gr chemin min_cap =
     in aux (n2::rest) gr2
   in aux chemin gr
 
-
 let min_capacite gr chemin =
   let rec aux chemin min_cap =
     match chemin with
@@ -57,7 +56,6 @@ let min_capacite gr chemin =
 
 let recup_arc_gr gr = e_fold gr (fun acc arc -> arc::acc) []
 
-
 let createGraphEcart gr =
   let liste_arcs = (recup_arc_gr gr) in
   let rec aux liste acu gr = 
@@ -67,15 +65,19 @@ let createGraphEcart gr =
   in aux liste_arcs gr gr
 ;;
 
-(*let ford_fulkerson gr source puit =
-  let grapheEcartInit  = createGraphEcart gr in 
-  match (trouve_chemin (grapheEcartInit) source puit) with
-  |[] 
-*)
-  (*
+let rec ford_fulkerson gr source puit =
+  match trouve_chemin gr source puit with (*On cherche un chemin augmentant dans le graphe actuel *)
+  | None -> (*Plus de chemin. L'algorithme est terminé*)
+      gr
+  | Some chemin -> (*Un chemin a été trouvé ! *)
+      let min_cap = min_capacite gr chemin in (* On calcule le flot max qu'on peut faire passer *)
+      let nouveau_graphe = update_graph gr chemin min_cap in (* On met à jour les capa du graphe (aller et retour) *)
+      ford_fulkerson nouveau_graphe source puit (* On rappelle la fonc avec le nv graphe pour trouver le chemin suivant *)
+  
+(*
   edge(a, b).
   edge(b, c).
   edge(c, d).
   
   path(X, Y) :- edge(X, Z), path(Z,Y).
-  *)
+*)
