@@ -54,6 +54,7 @@ let min_capacite gr chemin =
       |Some arc -> aux (n2::rest) (min min_cap arc.lbl)
       |None -> failwith "Arc introuvable"
     in aux chemin max_int
+
 let recup_arc_gr gr = e_fold gr (fun acc arc -> arc::acc) []
 
 
