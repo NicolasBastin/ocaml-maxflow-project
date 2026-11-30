@@ -28,12 +28,16 @@ let () =
   (* Open file *)
   let graph = from_file infile in
 
-  (match Tools.trouve_chemin graph _source _sink with
+  (match Tools.trouve_chemin (Tools.gmap graph int_of_string) _source _sink with
     |None -> Printf.printf "Echec, pas de chemin trouvé"
     |Some path -> Printf.printf "Succès, chemin trouvé :";
     List.iter (fun n -> Printf.printf "%d -> " n) path;
-    Printf.printf "Fin";
+    Printf.printf "Fin \n";
+    let test_min_capa = Tools.min_capacite (Tools.gmap graph int_of_string) path in
+    Printf.printf "La plus petite capacite sur ce chemin est de %d \n" test_min_capa;
   );
+
+
 
   let graph1 = Tools.gmap (Tools.createGraphEcart (Tools.gmap graph int_of_string)) string_of_int in 
   

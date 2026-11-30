@@ -42,7 +42,7 @@ let min_capacite gr chemin =
       match find_arc gr n1 n2 with
       |Some arc -> aux (n2::rest) (min min_cap arc.lbl)
       |None -> failwith "Arc introuvable"
-
+    in aux chemin max_int
 let recup_arc_gr gr = e_fold gr (fun acc arc -> arc::acc) []
 
 
@@ -55,11 +55,11 @@ let createGraphEcart gr =
   in aux liste_arcs gr gr
 ;;
 
-let ford_fulkerson gr source puit =
+(*let ford_fulkerson gr source puit =
   let grapheEcartInit  = createGraphEcart gr in 
   match (trouve_chemin (grapheEcartInit) source puit) with
   |[] 
-
+*)
   (*
   edge(a, b).
   edge(b, c).
