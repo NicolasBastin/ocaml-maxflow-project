@@ -26,22 +26,30 @@ let () =
   in
 
   (* Open file *)
+  (*Lecture et conv en int graph *)
   let graph = from_file infile in
+  let int_graph = Tools.gmap graph int_of_string in
+  Printf.printf "\n=== Test de l'algo de Ford-Fulkerson ===\n";
 
-  (match Tools.trouve_chemin (Tools.gmap graph int_of_string) _source _sink with
-    |None -> Printf.printf "Echec, pas de chemin trouvé"
-    |Some path -> Printf.printf "Succès, chemin trouvé :";
-    List.iter (fun n -> Printf.printf "%d -> " n) path;
-    Printf.printf "Fin \n";
-    let test_min_capa = Tools.min_capacite (Tools.gmap graph int_of_string) path in
-    Printf.printf "La plus petite capacite sur ce chemin est de %d \n" test_min_capa;
-  );
+  (*Recherche du chemin *)
+  (*
+  begin match Tools.trouve_chemin int_graph _source _sink with
+  | None -> 
+      Printf.printf "-> Aucun chemin trouvé.\n\n";
+      export outfile graph (* On exporte le graphe d'origine *)
 
+  | Some path -> 
+      Printf.printf "-> Chemin trouvé.\n";
+      let min_cap = Tools.min_capacite int_graph path in
+      Printf.printf "-> Flot à faire passer : %d\n" min_cap;
 
+      (* mise à jour du gr *)
+       ANCIEN TEST : update_graph int_graph path min_cap 
+      let new_int_graph = Tools.update_graph int_graph path min_cap in
+      Printf.printf "-> Graphe mis à jour !\n\n";
 
-  let graph1 = Tools.gmap (Tools.createGraphEcart (Tools.gmap graph int_of_string)) string_of_int in 
-  
-  
-  (* Export the graph to dot format (Graphviz) *)
-  let () = export outfile graph1 in
-  ()
+      let final_string_graph = Tools.gmap new_int_graph string_of_int in *)
+
+    let graphe_final = Tools.ford_fulkerson int_graph _source _sink in
+    let final_string_graph = Tools.gmap graphe_final string_of_int in
+    export outfile final_string_graph;

@@ -40,7 +40,7 @@ let update_graph gr chemin min_cap =
     |n1::n2::rest ->
       let gr1 = add_arc gr n1 n2 (-min_cap) in  (*On enlève la capacité minimale de l'arc dans le graphe original*)
       let gr2 = add_arc gr1 n2 n1 min_cap in (*Ajoute un arc dans l'autre sens, ce qui correspond à l'arc de retour dans le graphe d'écart *)
-    in aux (n2::rest) gr2
+    aux (n2::rest) gr2
   in aux chemin gr
 
 let min_capacite gr chemin =

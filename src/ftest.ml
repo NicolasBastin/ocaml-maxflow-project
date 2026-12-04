@@ -50,8 +50,6 @@ let () =
 
       let final_string_graph = Tools.gmap new_int_graph string_of_int in *)
 
-    let graphe_final = Tools.ford_fulkerson int_graph _source _sink in
-    let final_string_graph = Tools.gmap graphe_final string_of_int in
-    export outfile final_string_graph
-  end;
-  ()
+  let graphe_final = Tools.ford_fulkerson int_graph _source _sink in
+  let final_string_graph = Tools.gmap graphe_final string_of_int in
+  export outfile final_string_graph;
