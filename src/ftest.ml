@@ -27,9 +27,15 @@ let () =
 
   (* Open file *)
   (*Lecture et conv en int graph *)
+  let is_biparti = Biparti.check_file_is_bipartite infile in
+  Printf.printf "%B" is_biparti;
+  let (node_gauche,node_droit) = Biparti.partition infile in
+  let () = List.iter (Printf.printf "%d") node_gauche;
+  Printf.printf "\n";
+  let () = List.iter (Printf.printf "%d") node_droit;
   let graph = from_file infile in
-  let int_graph = Tools.gmap graph int_of_string in
-  Printf.printf "\n=== Test de l'algo de Ford-Fulkerson ===\n";
+  (*let int_graph = Tools.gmap graph int_of_string in
+  Printf.printf "\n=== Test de l'algo de Ford-Fulkerson ===\n";*)
 
   (*Recherche du chemin *)
   (*
@@ -50,6 +56,6 @@ let () =
 
       let final_string_graph = Tools.gmap new_int_graph string_of_int in *)
 
-  let graphe_final = Tools.ford_fulkerson int_graph _source _sink in
-  let final_string_graph = Tools.gmap graphe_final string_of_int in
-  export outfile final_string_graph;
+  (*let graphe_final = Tools.ford_fulkerson int_graph _source _sink in
+  let final_string_graph = Tools.gmap graphe_final string_of_int in*)
+  export outfile graph;

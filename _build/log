@@ -1,9 +1,9 @@
-# dune describe --format sexp --lang 0.1
+# dune build src/ftest.exe
 # OCAMLPARAM: unset
 # Shared cache: disabled
-# Workspace root: /home/nbastin/Documents/4IR/ocaml/ocaml-maxflow-project
-# Auto-detected concurrency: 64
-$ /mnt/commetud/GEI/OCaml/.opam/4.14.0/bin/ocamlc.opt -config > /tmp/dune_76d86e_output
+# Workspace root: /home/samadi/Bureau/4A/Ocaml/Projet/ocaml-maxflow-project
+# Auto-detected concurrency: 6
+$ /mnt/commetud/GEI/OCaml/.opam/4.14.0/bin/ocamlc.opt -config > /tmp/dune_2bd8ab_output
 # Dune context:
 #  { name = "default"
 #  ; kind = "default"
@@ -24,7 +24,9 @@ $ /mnt/commetud/GEI/OCaml/.opam/4.14.0/bin/ocamlc.opt -config > /tmp/dune_76d86e
 #  ; installed_env =
 #      map
 #        { "INSIDE_DUNE" :
-#            "/home/nbastin/Documents/4IR/ocaml/ocaml-maxflow-project/_build/default"
+#            "/home/samadi/Bureau/4A/Ocaml/Projet/ocaml-maxflow-project/_build/default"
+#        ; "OCAML_COLOR" : "always"
+#        ; "OPAMCOLOR" : "always"
 #        }
 #  ; findlib_paths = [ External "/mnt/commetud/GEI/OCaml/.opam/4.14.0/lib" ]
 #  ; ocaml_config =
@@ -101,3 +103,7 @@ $ /mnt/commetud/GEI/OCaml/.opam/4.14.0/bin/ocamlc.opt -config > /tmp/dune_76d86e
 #      }
 #  ; instrument_with = []
 #  }
+$ (cd _build/default && /mnt/commetud/GEI/OCaml/.opam/4.14.0/bin/ocamldep.opt -modules -impl src/ftest.ml) > _build/default/src/.ftest.eobjs/dune__exe__Ftest.impl.d
+> File "src/ftest.ml", line 61, characters 23-23:
+> Error: Syntax error
+[2]
