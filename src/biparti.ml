@@ -58,7 +58,7 @@ let partition path =
   loop ([],[]);;
 
 
-let build_H gr l1 l2 =
+let build_H gr node_left =
   let delta = degre_max gr in
   let offset = (n_fold gr (fun acc id -> max acc id) 0) + 1 in
   let cp = n_fold gr (fun acc id -> new_node acc id ) empty_graph in
