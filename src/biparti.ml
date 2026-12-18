@@ -56,3 +56,28 @@ let partition path =
   in
   
   loop ([],[]);;
+
+
+let build_H gr l1 l2 =
+  let delta = degre_max gr in
+  let offset = (n_fold gr (fun acc id -> max acc id) 0) + 1 in
+  let cp = n_fold gr (fun acc id -> new_node acc id ) empty_graph in
+  let cp = n_fold gr (fun acc id -> new_node acc (id+offset)) cp in
+  let h_arcs =
+    e_fold gr (fun acc arc ->
+      let acc1 = new_arc acc { src = arc.src; tgt = arc.tgt; lbl = 1 } in
+      new_arc acc1 { src = arc.tgt + offset; tgt = arc.src + offset; lbl = 1 }
+    ) cp
+  in
+  let h_final = n_fold gr (fun acc v ->
+      let k = delta - degre gr v in
+      if k > 0 then
+        if List.mem v node_left then
+          new_arc acc { src = v; tgt = v + offset; lbl = k }
+        else
+          new_arc acc { src = v + offset; tgt = v; lbl = k }
+      else
+        acc
+    ) h_arcs
+  in
+  (h_final, offset)
