@@ -13,7 +13,7 @@ let check_file_is_bipartite path =
           Scanf.sscanf line "e %d %d %s" (fun src tgt _ ->
             (* src ne doit pas être à droite, et tgt ne doit pas être à gauche *)
             if List.mem src droite || List.mem tgt gauche then 
-              false (* C'est cassé, on arrête tout et on renvoie false *)
+              false (* On arrête tout et on renvoie false car ce n'est pas un graphe biparti *)
             else 
 
               loop (src :: gauche) (tgt :: droite)

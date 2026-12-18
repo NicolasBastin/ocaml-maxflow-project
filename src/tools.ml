@@ -6,6 +6,10 @@ let clone_nodes gr = n_fold gr new_node empty_graph
 
 let gmap gr f = e_fold gr (fun b_graph arc -> new_arc b_graph {arc with lbl = f arc.lbl}) (clone_nodes gr)
 
+let degre gr id = e_fold gr (fun acc arc -> if arc.src = id || arc.tgt = id then acc + 1 else acc) 0
+
+let degre_max gr = n_fold gr (fun acc id -> max acc (degre gr id)) 0
+
 let add_arc gr n1 n2 v =
   match find_arc gr n1 n2 with
   |Some arc -> new_arc gr {arc with lbl = arc.lbl + v}
